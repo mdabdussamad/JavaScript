@@ -1,0 +1,58 @@
+// Phase-8
+// **********
+// DOM Manipulation and Events (HTML controle with JavaScript):
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>JS DOM Practice</title>
+</head>
+<body>
+  <h1 id="title">Hello World!</h1>
+  <p class="text">This is a paragraph.</p>
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+  <button id="btn">Click here</button>
+
+  <script>
+    // यहां नीचे JS कोड लिखेंगे प्रैक्टिस में
+    // ID से
+let title = document.getElementById("title");
+console.log(title.textContent); // हेलो वर्ल्ड!
+
+// Class से (पहला मिलेगा)
+let para = document.querySelector(".text");
+
+// सभी मैचिंग (NodeList मिलेगी)
+let items = document.querySelectorAll("#list li");
+
+title.textContent = "नया टाइटल!";
+title.innerHTML = "<em>इटैलिक टेक्स्ट</em> यहां है";
+
+para.style.color = "red";
+para.style.fontSize = "20px";
+
+let newItem = document.createElement("li");
+newItem.textContent = "नया आइटम";
+document.getElementById("list").appendChild(newItem);
+
+let button = document.getElementById("btn");
+
+button.addEventListener("click", () => {
+  alert("बटन क्लिक हुआ!");
+  title.style.color = "blue";
+});
+
+// इनपुट इवेंट उदाहरण (अगर इनपुट हो तो)
+let input = document.createElement("input");
+document.body.appendChild(input);
+
+input.addEventListener("input", (e) => {
+  console.log("आप टाइप कर रहे हैं:", e.target.value);
+});
+  </script>
+</body>
+</html>
+// -----------------------
